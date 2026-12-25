@@ -1218,6 +1218,12 @@ html body .bjteacher,html body .bjhow{border-radius:18px}
       var wjHs=wjHp.toString();
       history.replaceState(history.state,'',location.pathname+location.search+(wjHs?'#'+wjHs:''));
       openModal();
+      /* 12/25: 웨비나2 버튼으로 신청 창이 열린 수 세기 — 맞춤 이벤트 ConsultFormOpen. 이름·연락처는 안 보냄(주소 ? 뒤의 utm_content·utm_campaign·from 꼬리표만, 최대 60자) */
+      try{
+        var wjQ=new URLSearchParams(location.search), wjX={page:'webinar3',via:'webinar2_btn'};
+        ['utm_content','utm_campaign','from'].forEach(function(k){var v=wjQ.get(k); if(v) wjX[k]=String(v).slice(0,60);});
+        if(typeof fbq==='function') fbq('trackCustom','ConsultFormOpen',wjX);
+      }catch(err2){}
     }
   }catch(err){}
 })();</script>
