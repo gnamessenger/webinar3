@@ -1210,6 +1210,16 @@ html body .bjteacher,html body .bjhow{border-radius:18px}
     e.stopImmediatePropagation();
     openModal();
   },true);
+  /* 11/23: 웨비나2 '1:1 진단상담 신청' 버튼으로 들어오면(주소 #wjapply=1) 신청 창을 바로 연다. 창을 닫으면 이 페이지(OT 영상·버튼) 그대로. */
+  try{
+    var wjHp=new URLSearchParams(location.hash.replace(/^#/,''));
+    if(wjHp.get('wjapply')==='1'){
+      wjHp.delete('wjapply');
+      var wjHs=wjHp.toString();
+      history.replaceState(history.state,'',location.pathname+location.search+(wjHs?'#'+wjHs:''));
+      openModal();
+    }
+  }catch(err){}
 })();</script>
 <style>
 .bjfoot{background:#000;border-top:1px solid #232228;padding:28px 24px 34px;max-width:680px;margin:0 auto;font-family:'Pretendard','Apple SD Gothic Neo',sans-serif;}
