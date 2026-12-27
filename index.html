@@ -1538,4 +1538,30 @@ document.getElementById('bj-privacy-modal').addEventListener('click',function(e)
   }, 1000);
 })();
 </script>
+<script>
+/* 12/28 지나님 '넣기': 진단상담 신청 버튼 3곳 바로 아래 안내 한 줄 — 1:1마스터 하시면 진단상담비 5만 원은 빼 드림
+   페이지가 화면을 다시 그리면서 넣은 줄이 지워질 수 있어 잠시 동안 반복 확인 */
+(function(){
+  var IDS = ['button-YxxSNDpqNQ_btn','button-WV1VbXVRka_btn','button-4BLxhSrIDZ_btn'];
+  var TEXT = '1:1마스터를 하시면 진단상담비 5만 원은 빼 드려요.';
+  function ensure(){
+    for (var i = 0; i < IDS.length; i++){
+      var btn = document.getElementById(IDS[i]);
+      if (!btn || !btn.parentNode) continue;
+      var nx = btn.nextElementSibling;
+      if (nx && nx.className === 'wj-master-note') continue;
+      var p = document.createElement('p');
+      p.className = 'wj-master-note';
+      p.textContent = TEXT;
+      var lb = btn.querySelector('.main-heading-button');
+      var ff = lb ? getComputedStyle(lb).fontFamily : '';
+      p.style.cssText = (ff ? 'font-family:' + ff + ';' : '') + 'display:block;margin:12px auto 0;padding:0 12px;text-align:center;color:#e4e6ee;font-size:14px;line-height:1.5;word-break:keep-all;font-weight:500;';
+      btn.parentNode.insertBefore(p, btn.nextSibling);
+    }
+  }
+  ensure();
+  document.addEventListener('DOMContentLoaded', ensure);
+  var n = 0, iv = setInterval(function(){ ensure(); if (++n > 60) clearInterval(iv); }, 500);
+})();
+</script>
 </body></html>
